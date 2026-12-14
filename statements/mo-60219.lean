@@ -21,10 +21,10 @@ dependence on `n`; in particular, whether there is a lower bound of the form
 `N > C ^ (-n ^ k) * H ^ (1 - δ)` for some absolute constants `C, k, δ > 0`.
 
 `main` below pins the positive answer to that question: there are absolute real
-constants `C > 0`, `k > 0` and `δ > 0` such that for every finite set `S` of
-primes (the non-archimedean valuations; the archimedean one belongs to `S` by
-hypothesis), every `n ≥ 1` and every `n+1`-tuple of `S`-units all of whose
-nonempty subsums are nonzero, the bound `N > C ^ (-(n ^ k)) * H ^ (1 - δ)`
+constants `C > 0`, `k > 0` and `δ` with `0 < δ < 1` such that for every finite
+set `S` of primes (the non-archimedean valuations; the archimedean one belongs
+to `S` by hypothesis), every `n ≥ 1` and every `n+1`-tuple of `S`-units all of
+whose nonempty subsums are nonzero, the bound `N > C ^ (-(n ^ k)) * H ^ (1 - δ)`
 holds. Absolute means: `C`, `k`, `δ` do not depend on `S`, on `n` or on the
 tuple, which is the reading of the source (the constants of the known bound
 are allowed to depend on `S`; the asked-for constants are absolute).
@@ -60,6 +60,20 @@ Degenerate-parameter sweep:
   `±1`, no p-adic factors appear in `N` or `H`, and the claim is a statement
   about ordinary integers; e.g. for `x₀ = x₁ = 1` it reads
   `C ^ (-1) * 1 ^ (1 - δ) < 2`, true for every `C > 0`, `δ ∈ (0, 1)`.
+* `δ` is constrained to `(0, 1)`, and the constraint is load-bearing. By the
+  product formula the total sum `x = Σ x i` is nonzero (the full subsum does
+  not vanish) and satisfies `|x|_q ≤ max_i |x i|_q = 1` for primes `q ∉ S`
+  (the summands are `S`-units and the `q`-adic norm is non-archimedean), so
+  `N = |x|_∞ * ∏_{p ∈ S} |x|_p = 1 / ∏_{q ∉ S} |x|_q ≥ 1`; likewise each `x i`
+  has `|x i|_∞ * ∏_{p ∈ S} |x i|_p = 1` (product formula, `S`-unit), and a
+  maximum of products is at most the product of the maxima, so `H ≥ 1`.
+  Allowing `δ ≥ 1` would therefore make the bound
+  `C ^ (-(n ^ k)) * H ^ (1 - δ) ≤ C ^ (-(n ^ k)) < 1 ≤ N` hold for, say,
+  `C = 2`, `k = 1`, `δ = 1` with no number theory at all: the unconstrained
+  reading is vacuously satisfiable and would not answer the source. The
+  constraint keeps the pin the contentful reading of the source's
+  `H ^ (1 - δ)`, the same shape as the known Evertse-type bounds
+  (`N > c * H ^ (1 - ε)` with `ε ∈ (0, 1)`).
 -/
 
 namespace OMA.S_mo_60219
@@ -92,14 +106,17 @@ def Height (S : Finset ℕ) {n : ℕ} (x : Fin (n + 1) → ℚ) : ℝ :=
     ∏ p ∈ S, (Finset.univ.sup' Finset.univ_nonempty fun i => (padicNorm p (x i) : ℝ))
 
 /-- **Lower bounds on sums of S-units.** There are absolute constants
-`C > 0`, `k > 0` and `δ > 0` such that: for every finite set `S` of primes,
-every `n ≥ 1` and every `n + 1`-tuple `x` of `S`-units all of whose nonempty
-subsums are nonzero, `N > C ^ (-(n ^ k)) * H ^ (1 - δ)`, where `N = SumNorm` and
-`H = Height`. This is the positive answer to the source question: a lower
-bound for the product of the norms of a non-degenerate sum of S-units with
-explicit, absolute dependence on the number of summands. -/
+`C > 0`, `k > 0` and `δ` with `0 < δ < 1` such that: for every finite set `S` of
+primes, every `n ≥ 1` and every `n + 1`-tuple `x` of `S`-units all of whose
+nonempty subsums are nonzero, `N > C ^ (-(n ^ k)) * H ^ (1 - δ)`, where `N =
+SumNorm` and `H = Height`. This is the positive answer to the source question:
+a lower bound for the product of the norms of a non-degenerate sum of S-units
+with explicit, absolute dependence on the number of summands. (The constraint
+`δ < 1` is part of the content: `N ≥ 1` and `H ≥ 1` always hold by the product
+formula, so an unconstrained `δ` would make the bound trivially satisfiable;
+see the degenerate-parameter sweep above.) -/
 theorem main :
-    ∃ C k δ : ℝ, 0 < C ∧ 0 < k ∧ 0 < δ ∧
+    ∃ C k δ : ℝ, 0 < C ∧ 0 < k ∧ 0 < δ ∧ δ < 1 ∧
       ∀ S : Finset ℕ, (∀ p ∈ S, p.Prime) →
         ∀ n : ℕ, 1 ≤ n → ∀ x : Fin (n + 1) → ℚ,
           SumNoVanish x → (∀ i, IsSUnit S (x i)) →
