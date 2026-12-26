@@ -1,0 +1,4 @@
+5 Counter({'seeds': 1, 'maxR': 1, 'maxPlanes': 0})
+7 Counter({'maxR': 5, 'seeds': 3, 'maxPlanes': 0})
+PASS: no rank-4 lift at k=2,3; all direction counts <128
+13 Counter({'triples2': 416, 'maxR': 245, 'seeds': 105, 'maxPlanes': 10})

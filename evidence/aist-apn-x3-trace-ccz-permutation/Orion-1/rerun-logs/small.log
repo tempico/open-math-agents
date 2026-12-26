@@ -1,0 +1,9 @@
+3 cubes 28 21
+full 1 3
+a 1 lines away 2 cosets 16 queries 27 longest failing prefix 1 solutions [('inside', 1), (0, 0), (1, 0)]
+full 10 0
+5 cubes 341 341
+full 1 1
+a 1 lines away 10 cosets 320 queries 457 longest failing prefix 5 solutions [('inside', 1)]
+full 32 1
+a 32 lines away 11 cosets 352 queries 545 longest failing prefix 6 solutions [(1, 0)]

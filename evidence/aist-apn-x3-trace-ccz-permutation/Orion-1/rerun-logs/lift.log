@@ -1,0 +1,8 @@
+m 3 mask 22
+a 1 lines away 2 cosets 16 queries 27 longest failing prefix 1 solutions [('inside', 1), (0, 0), (1, 0)]
+m 5 mask 422
+a 1 lines away 10 cosets 320 queries 457 longest failing prefix 5 solutions [('inside', 1)]
+a 32 lines away 11 cosets 352 queries 545 longest failing prefix 6 solutions [(1, 0)]
+m 13 mask 27341862
+a 1 lines away 2730 cosets 22364160 queries 33541174 longest failing prefix 14 solutions [('inside', 1)]
+a 8192 lines away 2731 cosets 22372352 queries 33558030 longest failing prefix 15 solutions [(1, 0)]
